@@ -15,12 +15,12 @@ repos:
       - id: debug-statements
       - id: detect-private-key
   - repo: https://github.com/psf/black-pre-commit-mirror
-    rev: 26.10.1
+    rev: 26.12.0
     hooks:
       - id: black
         args: [--config, tools/black_config]
   - repo: https://github.com/astral-sh/ruff-pre-commit
-    rev: v0.17.0
+    rev: v0.17.8
     hooks:
       - id: ruff-check
         args: [--config, tools/ruff.toml]
@@ -29,14 +29,14 @@ repos:
     hooks:
       - id: django-upgrade
   - repo: https://github.com/djlint/djLint
-    rev: v1.46.4
+    rev: v1.54.22
     hooks:
       - id: djlint-reformat-django
         args: [--configuration, tools/djlintrc]
       - id: djlint-django
         args: [--configuration, tools/djlintrc]
   - repo: https://github.com/python-poetry/poetry
-    rev: 2.5.1
+    rev: 2.5.3
     hooks:
       - id: poetry-lock
       - id: poetry-check
@@ -46,17 +46,17 @@ repos:
       - id: codespell
         args: [--config, tools/.codespellrc]
   - repo: https://github.com/hadolint/hadolint
-    rev: v2.15.1
+    rev: v2.18.0
     hooks:
       - id: hadolint-docker
         args: [--config, tools/.hadolint.yaml]
   - repo: https://github.com/biomejs/pre-commit
-    rev: v2.5.15
+    rev: v2.6.12
     hooks:
       - id: biome-check
         args: [--config-path, tools/biome.json]
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 44.151.3
+    rev: 44.264.1
     hooks:
       - id: renovate-config-validator
   - repo: https://github.com/PyCQA/doc8
@@ -65,7 +65,7 @@ repos:
       - id: doc8
         args: [--config, tools/doc8.ini]
   - repo: https://github.com/DavidAnson/markdownlint-cli2
-    rev: v0.23.3
+    rev: v0.25.0
     hooks:
       - id: markdownlint-cli2
         args: [--config, tools/.markdownlint.yml]
@@ -90,7 +90,7 @@ repos:
         language: system
         files: (src/api/.*\.py|poetry.lock)
   - repo: https://github.com/timo-reymann/gitlab-ci-verify
-    rev: v2.11.11
+    rev: v2.14.2
     hooks:
       - id: gitlab-ci-verify
         args: [--gitlab-base-url, gitlab.com, --severity, warning]

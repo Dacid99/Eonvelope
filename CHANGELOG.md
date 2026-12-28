@@ -1,5 +1,10 @@
 # Changelog
 
+## Version 0.9.0
+
+- updated dependencies
+- updated django to 6.0
+
 ## Version 0.8.1
 
 - updated dependencies

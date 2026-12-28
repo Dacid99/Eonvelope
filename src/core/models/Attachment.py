@@ -409,7 +409,7 @@ class Attachment(
                 src=self.get_absolute_thumbnail_url(),
                 alt=_("Attachment image"),
             )
-        if self.content_maintype == "text":
+        if self.content_maintype in {"text", "application"}:
             if self.content_subtype.endswith("calendar"):
                 try:
                     icalendar_file = self.open_file(mode="r")
@@ -434,6 +434,15 @@ class Attachment(
                     return template.render(
                         context={"vcard_readout": make_vcard_readout(vcard_file)}
                     )
+            if self.content_subtype == "pdf":
+                return format_html(
+                    """<embed class="w-100 h-100 p-1 rounded"
+                    title={title}"
+                    src="{src}" />
+                    """,
+                    src=self.get_absolute_thumbnail_url(),
+                    title=_("Attachment file content"),
+                )
             return format_html(
                 """<iframe sandbox
                     class="w-100 h-100 p-1 rounded"
@@ -442,15 +451,6 @@ class Attachment(
                     """,
                 src=self.get_absolute_thumbnail_url(),
                 alt=_("Attachment text"),
-            )
-        if self.content_maintype == "application":
-            return format_html(
-                """<embed class="w-100 h-100 p-1 rounded"
-                title={title}"
-                src="{src}" />
-                """,
-                src=self.get_absolute_thumbnail_url(),
-                title=_("Attachment file content"),
             )
         if self.content_maintype == "font":
             return format_html(

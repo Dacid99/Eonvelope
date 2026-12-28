@@ -56,7 +56,7 @@ repos:
       - id: biome-check
         args: [--config-path, tools/biome.json]
   - repo: https://github.com/renovatebot/pre-commit-hooks
-    rev: 44.264.1
+    rev: 45.57.0
     hooks:
       - id: renovate-config-validator
   - repo: https://github.com/PyCQA/doc8
@@ -90,7 +90,7 @@ repos:
         language: system
         files: (src/api/.*\.py|poetry.lock)
   - repo: https://github.com/timo-reymann/gitlab-ci-verify
-    rev: v2.14.2
+    rev: v3.0.2
     hooks:
       - id: gitlab-ci-verify
         args: [--gitlab-base-url, gitlab.com, --severity, warning]

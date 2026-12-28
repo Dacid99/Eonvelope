@@ -1599,15 +1599,18 @@ django = ">=3.2"
 
 [[package]]
 name = "django-robots"
-version = "6.1"
+version = "7.0"
 description = "Robots exclusion application for Django, complementing Sitemaps."
 optional = false
-python-versions = ">=3.7"
+python-versions = ">=3.11"
 groups = ["main"]
 files = [
-    {file = "django-robots-6.1.tar.gz", hash = "sha256:f86bcc3d16d7d7c2a4e37af6063cb4785f50ae16943f82248b48c9e7ac034f1d"},
-    {file = "django_robots-6.1-py3-none-any.whl", hash = "sha256:07e11a1bf3ddc08290123ec3c55abb45dbbffb9b38aea0a002e9b4a87bd9abcc"},
+    {file = "django_robots-7.0-py3-none-any.whl", hash = "sha256:942580b3c93e54d66e60f4795e279de3b99e4092f32460e68cddf62c1b00d8c4"},
+    {file = "django_robots-7.0.tar.gz", hash = "sha256:efe3cd1d97768aa2ac24cb50ffa0f3c0c380024d442f64bd834f46228f0aab7b"},
 ]
+
+[package.dependencies]
+django = ">=5.2"
 
 [[package]]
 name = "django-schema-viewer"
@@ -6062,4 +6065,4 @@ propcache = ">=0.2.1"
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.14,<3.15"
-content-hash = "52d6aeaf4f6dcd667da26b151a256542f0ce486acf464104fc6dbd82966141e8"
+content-hash = "9ea4fe08cd6f3fa92efd8379a9ca87c0885011f074bbbbb90818dae3dc9e1f7f"
